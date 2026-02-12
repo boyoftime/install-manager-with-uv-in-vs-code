@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Install Manager & uv – Windows Guide</title>
+    <!-- Lucide Icons for modern UI -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #020617;
+            --accent: #22c55e;
+            --text: #e5e7eb;
+            --code-text: #93c5fd;
+            --border: #1e293b;
+            --blue-fix: #3b82f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container { max-width: 900px; width: 100%; }
+
+        h1 {
+            color: var(--accent);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            margin-top: 0;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        /* VS Code Fix Highlight */
+        .fix-section {
+            border: 2px solid var(--blue-fix);
+            background: rgba(59, 130, 246, 0.05);
+        }
+        .fix-section h2 { color: var(--blue-fix); }
+
+        .note {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 15px 0;
+            color: #cbd5e1;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Code & Commands */
+        .command-container {
+            position: relative;
+            margin: 15px 0;
+        }
+
+        pre {
+            background: #000;
+            border: 1px solid var(--border);
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: var(--code-text);
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .result {
+            color: #a7f3d0;
+            border-left: 2px solid #065f46;
+            padding-left: 15px;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #1e293b;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .copy-btn svg { width: 16px; height: 16px; }
+
+        footer {
+            margin-top: 50px;
+            color: #64748b;
+            text-align: center;
+            font-size: 14px;
+            padding-bottom: 40px;
+        }
+
+        b { color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Python Install Manager & uv</h1>
+
+    <!-- SECTION 1 -->
+    <div class="section">
+        <h2><i data-lucide="terminal"></i> Check Installed Python Versions</h2>
+        <p>Run this in <b>any terminal</b> (CMD / PowerShell / VS Code):</p>
+        <div class="command-container">
+            <pre id="code1">py -0p</pre>
+            <button class="copy-btn" onclick="copyCode('code1')"><i data-lucide="copy"></i></button>
+        </div>
+        <p>User sees output like:</p>
+        <pre class="result">
+-V:3.14[-64] *   C:\Users\username\AppData\Local\Python\pythoncore-3.14-64\python.exe
+-V:3.12[-64]     C:\Users\username\AppData\Local\Python\pythoncore-3.12-64\python.exe</pre>
+        <div class="note">
+            <b>*</b> means the default Python version.
+        </div>
+    </div>
+
+    <!-- VS CODE FIX SECTION -->
+    <div class="section fix-section">
+        <h2><i data-lucide="info"></i> VS Code Not Showing Python?</h2>
+        <p>If you installed a version but VS Code can't see it, follow these steps:</p>
+        <ol>
+            <li>Run <code>py -0p</code> in your terminal.</li>
+            <li>Copy the path <b>up to the version folder</b> (omit "python.exe").<br>
+                Example: <code>C:\Users\username\AppData\Local\Python\pythoncore-3.14-64</code></li>
+            <li>Add this path to your Windows <b>System Environment Variables (Path)</b>.</li>
+            <li><b>Restart VS Code.</b></li>
+        </ol>
+        <p>Now, any version you install via the manager will be loaded in VS Code correctly!</p>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+        <h2><i data-lucide="check-circle"></i> Check Default Python Version</h2>
+        <div class="command-container">
+            <pre id="code2">py</pre>
+            <button class="copy-btn" onclick="copyCode('code2')"><i data-lucide="copy"></i></button>
+        </div>
+        <p>Example output:</p>
+        <pre class="result">Python 3.12.6 (tags/v3.12.6:xxxx, win_amd64)</pre>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+        <h2><i data-lucide="list"></i> List Installed Python Versions</h2>
+        <div class="command-container">
+            <pre id="code3">py list</pre>
+            <button class="copy-btn" onclick="copyCode('code3')"><i data-lucide="copy"></i></button>
+        </div>
+        <p>Shows all Python versions installed by Python Install Manager.</p>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+        <h2><i data-lucide="download-cloud"></i> Install a Specific Python Version</h2>
+        <p>Example: install Python 3.10.12</p>
+        <div class="command-container">
+            <pre id="code4">py install 3.10.12</pre>
+            <button class="copy-btn" onclick="copyCode('code4')"><i data-lucide="copy"></i></button>
+        </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section">
+        <h2><i data-lucide="trash-2"></i> Uninstall a Python Version</h2>
+        <div class="command-container">
+            <pre id="code5">py uninstall 3.10.12</pre>
+            <button class="copy-btn" onclick="copyCode('code5')"><i data-lucide="copy"></i></button>
+        </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section">
+        <h2><i data-lucide="settings"></i> Set Default Python Version (Global)</h2>
+        <p>Create or set this <b>environment variable</b> in Windows:</p>
+        <div class="command-container">
+<pre id="code6">Variable name: PYTHON_MANAGER_DEFAULT
+Value: 3.12</pre>
+            <button class="copy-btn" onclick="copyCode('code6')"><i data-lucide="copy"></i></button>
+        </div>
+        <div class="note">
+            After setting this, restart your terminal. The <code>py</code> command will now default to that version.
+        </div>
+    </div>
+
+    <!-- SECTION 7: UV -->
+    <div class="section">
+        <h2><i data-lucide="zap"></i> Install uv on Windows (Recommended)</h2>
+        <p>Run in PowerShell:</p>
+        <div class="command-container">
+            <pre id="code7">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</pre>
+            <button class="copy-btn" onclick="copyCode('code7')"><i data-lucide="copy"></i></button>
+        </div>
+        <p>Verify installation:</p>
+        <div class="command-container">
+            <pre id="code8">uv --version</pre>
+            <button class="copy-btn" onclick="copyCode('code8')"><i data-lucide="copy"></i></button>
+        </div>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="section">
+        <h2><i data-lucide="package"></i> Install Flask Using uv</h2>
+        <div class="command-container">
+            <pre id="code9">uv pip install flask</pre>
+            <button class="copy-btn" onclick="copyCode('code9')"><i data-lucide="copy"></i></button>
+        </div>
+        <p>This installs Flask using uv (no pip required).</p>
+    </div>
+
+    <!-- SECTION 9 -->
+    <div class="section">
+        <h2><i data-lucide="layers"></i> List Installed Packages (uv)</h2>
+        <div class="command-container">
+            <pre id="code10">uv pip list</pre>
+            <button class="copy-btn" onclick="copyCode('code10')"><i data-lucide="copy"></i></button>
+        </div>
+        <div class="note">
+            <b>Important:</b> When using <b>uv</b>, you do NOT need <code>pip</code> or a <code>Scripts</code> folder.
+        </div>
+    </div>
+
+    <footer>
+        Python Install Manager + uv • Windows • Clean & Modern Workflow
+    </footer>
+</div>
+
+<script>
+    // Initialize Icons
+    lucide.createIcons();
+
+    // Copy to Clipboard Function
+    function copyCode(id) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.querySelector(`[onclick="copyCode('${id}')"]`);
+            const originalIcon = btn.innerHTML;
+            
+            // Show Success State
+            btn.innerHTML = '<i data-lucide="check" style="color: #22c55e"></i>';
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                btn.innerHTML = originalIcon;
+                lucide.createIcons();
+            }, 1500);
+        });
+    }
+</script>
+
+</body>
+</html>
